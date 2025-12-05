@@ -10,13 +10,17 @@
     "eject": "llamaindex-server eject"
   },
   "dependencies": {
-    "@llamaindex/openai": "~0.4.0",
-    "@llamaindex/server": "^0.3.0",
-    "@llamaindex/workflow": "~1.1.8",
-    "@llamaindex/tools": "~0.1.2",
-    "llamaindex": "~0.11.0",
+    "@llamaindex/openai": "^0.5.0",
+    "@llamaindex/server": "^0.4.0",
+    "@llamaindex/workflow": "^1.1.24",
+    "@llamaindex/tools": "^0.1.0",
+    "llamaindex": "^0.12.0",
+    "llama-cloud-services": "^0.1.0",
     "dotenv": "^16.4.7",
     "zod": "^3.23.8"
+  },
+  "overrides": {
+    "@llamaindex/workflow": "^1.1.24"
   },
   "devDependencies": {
     "@types/node": "^20.10.3",
