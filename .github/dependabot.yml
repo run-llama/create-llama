@@ -8,7 +8,6 @@ updates:
     open-pull-requests-limit: 10
     commit-message:
       prefix: "chore"
-      prefix-scope: "deps"
       include: "scope"
 
   # Enable version updates for GitHub Actions
@@ -19,5 +18,4 @@ updates:
     open-pull-requests-limit: 5
     commit-message:
       prefix: "ci"
-      prefix-scope: "deps"
       include: "scope"
