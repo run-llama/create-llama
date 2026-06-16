@@ -22,8 +22,10 @@ def get_local_file_name(
     if llamacloud_file_name is None or pipeline_id is None:
         raise ValueError("Couldn't find llamacloud_file_name and pipeline_id")
     # Construct the local file name
-    file_ext = os.path.splitext(llamacloud_file_name)[1]
-    file_name = llamacloud_file_name.replace(file_ext, "")
+    file_root, file_ext = os.path.splitext(llamacloud_file_name)
+    # Only strip the trailing extension; using str.replace would remove every
+    # occurrence of the extension (e.g. "report.pdf.pdf" -> "report").
+    file_name = file_root
     sanitized_file_name = re.sub(r"[^A-Za-z0-9_\-]", "_", file_name)
     return f"{sanitized_file_name}_{pipeline_id}{file_ext}"
 
