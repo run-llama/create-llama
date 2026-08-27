@@ -325,6 +325,3 @@ class FinancialReportWorkflow(Workflow):
             )
         # After the tool calls, fallback to the input with the latest chat history
         return InputEvent(input=self.memory.get())
-
-
-workflow = create_workflow()
