@@ -8,7 +8,7 @@ server = LlamaIndexServer(
     ui_config={
         "layout_dir": "path/to/layout",
     },
-    include_ui=True
+    include_ui=True,
 )
 ```
 

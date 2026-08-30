@@ -87,19 +87,19 @@ pydantic-settings>=2.8.1,<3.0.0
 ```python
 LlamaIndexServer(
     workflow_factory=create_workflow,  # Required: factory function
-    env="dev",                        # Environment: "dev" enables CORS and UI
-    ui_config={                       # Optional UI configuration
-        "enabled": True,              # Enable chat interface
-        "starter_questions": [...],   # Predefined user prompts
-        "component_dir": "components", # Custom UI components directory
-        "layout_dir": "layout",       # Custom layout sections directory
-        "dev_mode": True,             # Enable live code editing
-        "llamacloud_index_selector": False, # LlamaCloud integration
+    env="dev",  # Environment: "dev" enables CORS and UI
+    ui_config={  # Optional UI configuration
+        "enabled": True,  # Enable chat interface
+        "starter_questions": [...],  # Predefined user prompts
+        "component_dir": "components",  # Custom UI components directory
+        "layout_dir": "layout",  # Custom layout sections directory
+        "dev_mode": True,  # Enable live code editing
+        "llamacloud_index_selector": False,  # LlamaCloud integration
     },
-    suggest_next_questions=True,      # Auto-generate follow-up questions
-    verbose=True,                     # Enable detailed logging
-    api_prefix="/api",               # API route prefix
-    server_url="http://localhost:8000", # Deployment URL
+    suggest_next_questions=True,  # Auto-generate follow-up questions
+    verbose=True,  # Enable detailed logging
+    api_prefix="/api",  # API route prefix
+    server_url="http://localhost:8000",  # Deployment URL
 )
 ```
 
@@ -108,6 +108,7 @@ LlamaIndexServer(
 def create_workflow(chat_request: ChatRequest) -> Workflow:
     # Access to request information for initialization
     return MyCustomWorkflow(chat_request.messages)
+
 
 # Workflow input parameters (StartEvent):
 # - user_msg: str - Current user message
@@ -176,8 +177,8 @@ project/
 # Enable development mode
 app = LlamaIndexServer(
     workflow_factory=create_workflow,
-    env="dev",                    # Required for dev features
-    ui_config={"dev_mode": True}, # Enable live editing
+    env="dev",  # Required for dev features
+    ui_config={"dev_mode": True},  # Enable live editing
 )
 ```
 - **Live Code Editing**: Modify workflow code in browser interface

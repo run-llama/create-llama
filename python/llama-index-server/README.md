@@ -44,10 +44,10 @@ def create_workflow() -> Workflow:
 app = LlamaIndexServer(
     workflow_factory=create_workflow,  # Supports Workflow or AgentWorkflow
     env="dev",  # Enable development mode
-    ui_config={ # Configure the chat UI, optional
+    ui_config={  # Configure the chat UI, optional
         "starter_questions": ["What is the weather in LA?", "Will it rain in SF?"],
     },
-    verbose=True
+    verbose=True,
 )
 ```
 

@@ -21,11 +21,16 @@ from llama_index.server import UIEvent
 from pydantic import BaseModel, Field
 from typing import Literal, Any
 
+
 # Define a Pydantic model for your event data
 class DeepResearchEventData(BaseModel):
     id: str = Field(description="The unique identifier for the event")
-    type: Literal["retrieval", "analysis"] = Field(description="DeepResearch has two main stages: retrieval and analysis")
-    status: Literal["pending", "completed", "failed"] = Field(description="The current status of the event")
+    type: Literal["retrieval", "analysis"] = Field(
+        description="DeepResearch has two main stages: retrieval and analysis"
+    )
+    status: Literal["pending", "completed", "failed"] = Field(
+        description="The current status of the event"
+    )
     content: str = Field(description="The textual content of the event")
 
 
@@ -53,7 +58,7 @@ server = LlamaIndexServer(
     ui_config={
         "component_dir": "path/to/components",
     },
-    include_ui=True
+    include_ui=True,
 )
 ```
 
@@ -84,9 +89,10 @@ from llama_index.llms.openai import OpenAI
 
 # Generate a component using the event class you defined in your workflow
 from your_workflow import DeepResearchEvent
+
 ui_code = await generate_event_component(
     event_cls=DeepResearchEvent,
-    llm=OpenAI(model="gpt-4.1"), # Default LLM is Claude 3.7 Sonnet if not provided
+    llm=OpenAI(model="gpt-4.1"),  # Default LLM is Claude 3.7 Sonnet if not provided
 )
 
 # Alternatively, generate from your workflow file

@@ -17,6 +17,7 @@ The uploaded file information is included in the annotations of a [ChatAPIMessag
 ```python
 from llama_index.server.api.utils.chat_attachments import get_file_attachments
 
+
 def create_workflow(chat_request: ChatRequest) -> Workflow:
     uploaded_files = get_file_attachments(chat_request.messages)
     ...
@@ -32,36 +33,36 @@ Each uploaded file item is a [ServerFile](../../llama_index/server/models/chat.p
 
    ```python
    def create_file_tool(chat_request: ChatRequest) -> Optional[FunctionTool]:
-      """
-      Create a tool to read file if the user uploads a file.
-      """
-      file_ids = []
-      # Get the uploaded file ids from the the chat messages
-      for file in get_file_attachments(chat_request.messages):
-         file_ids.append(file.id)
-      if len(file_ids) == 0:
-         return None
+       """
+       Create a tool to read file if the user uploads a file.
+       """
+       file_ids = []
+       # Get the uploaded file ids from the the chat messages
+       for file in get_file_attachments(chat_request.messages):
+           file_ids.append(file.id)
+       if len(file_ids) == 0:
+           return None
 
-      # Create a tool description that includes the file ids so the LLM knows which file it can access
-      file_tool_description = (
-         "Use this tool with a file id to read the content of the file."
-         f"\nYou only have access to the following file ids: {json.dumps(file_ids)}"
-      )
+       # Create a tool description that includes the file ids so the LLM knows which file it can access
+       file_tool_description = (
+           "Use this tool with a file id to read the content of the file."
+           f"\nYou only have access to the following file ids: {json.dumps(file_ids)}"
+       )
 
-      def read_file(file_id: str) -> str:
-         file_path = FileService.get_file_path(file_id)
-         try:
+       def read_file(file_id: str) -> str:
+           file_path = FileService.get_file_path(file_id)
+           try:
                with open(file_path, "r") as file:
-                  return file.read()
-         except Exception as e:
+                   return file.read()
+           except Exception as e:
                return f"Error reading file {file_path}: {e}"
-      
-      # Create the tool
-      return FunctionTool.from_defaults(
-         fn=read_file,
-         name="read_file",
-         description=file_tool_description,
-      )
+
+       # Create the tool
+       return FunctionTool.from_defaults(
+           fn=read_file,
+           name="read_file",
+           description=file_tool_description,
+       )
    ```
    - Check out the [agent-workflow.py](agent-workflow.py) for more details.
 
@@ -77,20 +78,20 @@ Each uploaded file item is a [ServerFile](../../llama_index/server/models/chat.p
 
    ```python
    class MyWorkflow(Workflow):
-      @step
-      async def start_event_handler(self, ctx: Context, ev: StartEvent) -> StopEvent:
-         # Get attachments from the start event
-         attachments = ev.attachments
-         # Do something with the attachments
-         # e.g. read the file content
-         last_file = attachments[-1]
-         if last_file:
-            with open(last_file.path, "r") as f:
-               file_content = f.read()
-            ...
-         # or save it to the context for later use
-         await ctx.set("file_content", file_content)
-         return StopEvent()
+       @step
+       async def start_event_handler(self, ctx: Context, ev: StartEvent) -> StopEvent:
+           # Get attachments from the start event
+           attachments = ev.attachments
+           # Do something with the attachments
+           # e.g. read the file content
+           last_file = attachments[-1]
+           if last_file:
+               with open(last_file.path, "r") as f:
+                   file_content = f.read()
+               ...
+           # or save it to the context for later use
+           await ctx.set("file_content", file_content)
+           return StopEvent()
    ```
    - Check out the [custom-workflow.py](custom-workflow.py) for more details.
 

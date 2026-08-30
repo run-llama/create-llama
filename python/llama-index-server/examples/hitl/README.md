@@ -93,7 +93,6 @@ async def cli_executor(ctx: Context, command: str) -> str:
     else:
         # Cancel the command
         ...
-
 ```
 
 ### LlamaIndex Workflows
@@ -110,8 +109,11 @@ async def request_input(self, ctx: Context, ev: StartEvent) -> CLIHumanInputEven
         response_event_type=CLIHumanResponseEvent,
     )
 
+
 @step
-async def handle_human_response(self, ctx: Context, ev: CLIHumanResponseEvent) -> StopEvent:
+async def handle_human_response(
+    self, ctx: Context, ev: CLIHumanResponseEvent
+) -> StopEvent:
     if ev.execute:
         # Execute the command
         ...
